@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can we meet?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 50px 70px;
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15), 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .card h1 {
+            color: #2d3436;
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            outline: none;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 35px rgba(0, 184, 148, 0.5);
+        }
+
+        .btn-yes:active {
+            transform: scale(1.02);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%);
+            color: white;
+            box-shadow: 0 8px 25px rgba(232, 67, 147, 0.4);
+            transition: all 0.1s ease;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.05);
+        }
+
+        #noBtn.runaway {
+            position: fixed;
+            z-index: 50;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 50px 70px;
+            border-radius: 25px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 200;
+        }
+
+        .popup.show {
+            display: block;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .popup h2 {
+            font-size: 2rem;
+            color: #2d3436;
+            line-height: 1.6;
+        }
+
+        .popup .emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .heart:nth-child(1) { top: -20px; left: 20px; animation-delay: 0s; }
+        .heart:nth-child(2) { top: 10px; right: 15px; animation-delay: 0.5s; }
+        .heart:nth-child(3) { bottom: 20px; left: 30px; animation-delay: 1s; }
+        .heart:nth-child(4) { bottom: 10px; right: 25px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(10deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+    
+    <div class="card" id="card">
+        <span class="heart">💕</span>
+        <span class="heart">💖</span>
+        <span class="heart">💗</span>
+        <span class="heart">💝</span>
+        <h1>Can we meet? 💕</h1>
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">Yes</button>
+            <button class="btn" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div class="popup" id="popup">
+        <span class="emoji">🎉</span>
+        <h2>YAY!<br>Looking forward to meeting you 😄</h2>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const popup = document.getElementById('popup');
+        const card = document.getElementById('card');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas size
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // No button movement
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function moveNoButton() {
+            noBtn.classList.add('runaway');
+            
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            const padding = 30;
+            
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+            
+            let randomX, randomY;
+            let attempts = 0;
+            const cardRect = card.getBoundingClientRect();
+            
+            // Keep trying until we find a position that doesn't overlap with card
+            do {
+                randomX = Math.max(padding, Math.random() * maxX);
+                randomY = Math.max(padding, Math.random() * maxY);
+                attempts++;
+            } while (
+                attempts < 50 &&
+                randomX < cardRect.right + 20 &&
+                randomX + btnWidth > cardRect.left - 20 &&
+                randomY < cardRect.bottom + 20 &&
+                randomY + btnHeight > cardRect.top - 20
+            );
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Yes button click
+        yesBtn.addEventListener('click', sayYes);
+
+        // Confetti system
+        let confetti = [];
+        let animationId;
+        let isRunning = false;
+
+        const colors = [
+            '#ff0000', '#00ff00', '#0000ff', '#ffff00', 
+            '#ff00ff', '#00ffff', '#ff9900', '#9900ff', 
+            '#ff69b4', '#00ff7f', '#ffd700', '#ff1493',
+            '#7b68ee', '#32cd32', '#ff4500', '#da70d6'
+        ];
+
+        class Confetto {
+            constructor(startFromTop = false) {
+                this.reset(startFromTop);
+            }
+
+            reset(startFromTop = true) {
+                this.x = Math.random() * canvas.width;
+                this.y = startFromTop ? Math.random() * -100 - 50 : Math.random() * canvas.height;
+                this.width = Math.random() * 12 + 6;
+                this.height = Math.random() * 8 + 4;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speedY = Math.random() * 4 + 3;
+                this.speedX = Math.random() * 2 - 1;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 15 - 7.5;
+                this.oscillationAmplitude = Math.random() * 3 + 1;
+                this.oscillationSpeed = Math.random() * 0.05 + 0.02;
+                this.oscillationOffset = Math.random() * Math.PI * 2;
+                this.shape = Math.floor(Math.random() * 3); // 0: rectangle, 1: circle, 2: triangle
+            }
+
+            update(time) {
+                this.y += this.speedY;
+                this.x += Math.sin(time * this.oscillationSpeed + this.oscillationOffset) * this.oscillationAmplitude + this.speedX;
+                this.rotation += this.rotationSpeed;
+                
+                // Add some gravity effect
+                this.speedY += 0.02;
+                if (this.speedY > 8) this.speedY = 8;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                
+                switch(this.shape) {
+                    case 0: // Rectangle
+                        ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
+                        break;
+                    case 1: // Circle
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.width / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                        break;
+                    case 2: // Triangle
+                        ctx.beginPath();
+                        ctx.moveTo(0, -this.height / 2);
+                        ctx.lineTo(-this.width / 2, this.height / 2);
+                        ctx.lineTo(this.width / 2, this.height / 2);
+                        ctx.closePath();
+                        ctx.fill();
+                        break;
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        function startConfetti() {
+            if (isRunning) return;
+            isRunning = true;
+            
+            confetti = [];
+            
+            // Create initial burst
+            for (let i = 0; i < 300; i++) {
+                confetti.push(new Confetto(false));
+            }
+            
+            const startTime = Date.now();
+            
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confetti.forEach((c) => {
+                    c.update(elapsed);
+                    c.draw();
+                    
+                    // Reset confetti that falls below screen
+                    if (c.y > canvas.height + 50) {
+                        if (elapsed < 4000) {
+                            c.reset(true);
+                        }
+                    }
+                });
+                
+                // Remove confetti that's off screen after stop time
+                if (elapsed >= 4000) {
+                    confetti = confetti.filter(c => c.y <= canvas.height + 50);
+                }
+                
+                if (elapsed < 6000 && (confetti.length > 0 || elapsed < 4000)) {
+                    animationId = requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    isRunning = false;
+                }
+            }
+            
+            animate();
+        }
+
+        function sayYes() {
+            popup.classList.add('show');
+            startConfetti();
+            
+            // Add extra confetti bursts
+            setTimeout(() => {
+                for (let i = 0; i < 50; i++) {
+                    confetti.push(new Confetto(true));
+                }
+            }, 500);
+            
+            setTimeout(() => {
+                for (let i = 0; i < 50; i++) {
+                    confetti.push(new Confetto(true));
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

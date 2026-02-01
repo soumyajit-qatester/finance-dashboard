@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation 🌸</title>
+    <style>
+        /* ===== CSS RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== BODY & BACKGROUND ===== */
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+            
+            /* Pastel floral gradient background */
+            background: linear-gradient(
+                135deg,
+                #ffeef8 0%,
+                #fff0f5 15%,
+                #ffe4ec 30%,
+                #ffd6e0 45%,
+                #ffccd5 55%,
+                #fbc4d4 70%,
+                #e8ccd7 85%,
+                #dfc5d1 100%
+            );
+            background-attachment: fixed;
+        }
+
+        /* Subtle floral pattern overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(221, 160, 221, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 218, 185, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 60% 60%, rgba(230, 230, 250, 0.3) 0%, transparent 45%),
+                radial-gradient(circle at 90% 90%, rgba(255, 192, 203, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 10% 30%, rgba(255, 228, 225, 0.3) 0%, transparent 35%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== FLOATING PETALS CONTAINER ===== */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Individual petal styles */
+        .petal {
+            position: absolute;
+            top: -60px;
+            opacity: 0.8;
+            animation: fall linear infinite, sway ease-in-out infinite;
+        }
+
+        /* Petal shapes using CSS */
+        .petal::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 30px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            transform: rotate(45deg);
+        }
+
+        /* Different petal colors */
+        .petal.pink::before {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            box-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+        }
+
+        .petal.peach::before {
+            background: linear-gradient(135deg, #ffdab9, #ffb07c);
+            box-shadow: 0 0 10px rgba(255, 218, 185, 0.5);
+        }
+
+        .petal.lavender::before {
+            background: linear-gradient(135deg, #e6e6fa, #dda0dd);
+            box-shadow: 0 0 10px rgba(221, 160, 221, 0.5);
+        }
+
+        .petal.cream::before {
+            background: linear-gradient(135deg, #fffdd0, #ffefd5);
+            box-shadow: 0 0 10px rgba(255, 253, 208, 0.5);
+        }
+
+        .petal.rose::before {
+            background: linear-gradient(135deg, #ffcccb, #f08080);
+            box-shadow: 0 0 10px rgba(255, 204, 203, 0.5);
+        }
+
+        /* Falling animation */
+        @keyframes fall {
+            0% {
+                top: -60px;
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+            }
+        }
+
+        /* Swaying animation */
+        @keyframes sway {
+            0%, 100% {
+                transform: translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(30px) rotate(15deg);
+            }
+            50% {
+                transform: translateX(-20px) rotate(-10deg);
+            }
+            75% {
+                transform: translateX(25px) rotate(12deg);
+            }
+        }
+
+        /* ===== GLASSMORPHISM CARD ===== */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                0 10px 30px rgba(255, 182, 193, 0.2),
+                inset 0 0 60px rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.5s ease;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* Glow effect for celebration */
+        .card.glow {
+            box-shadow: 
+                0 0 40px rgba(255, 182, 193, 0.6),
+                0 0 80px rgba(255, 105, 180, 0.4),
+                0 0 120px rgba(255, 192, 203, 0.3),
+                0 25px 50px rgba(0, 0, 0, 0.1),
+                inset 0 0 60px rgba(255, 255, 255, 0.3);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 40px rgba(255, 182, 193, 0.6),
+                    0 0 80px rgba(255, 105, 180, 0.4),
+                    0 0 120px rgba(255, 192, 203, 0.3);
+            }
+            50% {
+                box-shadow: 
+                    0 0 60px rgba(255, 182, 193, 0.8),
+                    0 0 100px rgba(255, 105, 180, 0.5),
+                    0 0 150px rgba(255, 192, 203, 0.4);
+            }
+        }
+
+        /* Card entrance animation */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== SCREEN STYLES ===== */
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        .title {
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(214, 51, 132, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .greeting-name {
+            color: #e91e8c;
+            font-weight: 600;
+        }
+
+        /* ===== INPUT FIELD ===== */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 18px 25px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+            border-radius: 50px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #495057;
+        }
+
+        .name-input:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+            background: white;
+        }
+
+        .name-input::placeholder {
+            color: #adb5bd;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 105, 180, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.5);
+        }
+
+        /* NO Button - Fixed position to move across entire screen */
+        .btn-no {
+            background: linear-gradient(135deg, #dc3545, #e91e63);
+            color: white;
+            box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+            transition: all 0.1s ease-out;
+            user-select: none;
+            z-index: 1000;
+        }
+
+        .btn-no.escaping {
+            position: fixed;
+            margin: 0;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        /* ===== SUCCESS MESSAGE ===== */
+        .success-message {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: flowerSpin 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes flowerSpin {
+            0%, 100% {
+                transform: rotate(-10deg) scale(1);
+            }
+            50% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        /* ===== CONFETTI CANVAS ===== */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 182, 193, 0.3);
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .footer span {
+            color: #e91e63;
+        }
+
+        /* ===== DECORATIVE FLOWERS ===== */
+        .flower-decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .flower-decoration.top-left {
+            top: -10px;
+            left: -10px;
+            animation-delay: 0s;
+        }
+
+        .flower-decoration.top-right {
+            top: -10px;
+            right: -10px;
+            animation-delay: 0.5s;
+        }
+
+        .flower-decoration.bottom-left {
+            bottom: -10px;
+            left: -10px;
+            animation-delay: 1s;
+        }
+
+        .flower-decoration.bottom-right {
+            bottom: -10px;
+            right: -10px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(10deg);
+            }
+        }
+
+        /* ===== MOBILE RESPONSIVENESS ===== */
+        @media (max-width: 600px) {
+            .card {
+                padding: 35px 25px;
+                margin: 20px;
+                border-radius: 25px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 14px 35px;
+                font-size: 1rem;
+            }
+
+            .buttons-container {
+                flex-direction: column;
+            }
+
+            .flower-decoration {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .title {
+                font-size: 1.7rem;
+            }
+
+            .name-input {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Shake animation for input validation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Petals Container -->
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- Confetti Canvas for Celebration -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Main Card -->
+    <div class="card" id="mainCard">
+        <!-- Decorative Flowers on Card Corners -->
+        <span class="flower-decoration top-left">🌸</span>
+        <span class="flower-decoration top-right">🌺</span>
+        <span class="flower-decoration bottom-left">🌷</span>
+        <span class="flower-decoration bottom-right">🌹</span>
+
+        <!-- Screen 1: Name Input -->
+        <div class="screen active" id="screen1">
+            <h1 class="title">Hey there! 🌸</h1>
+            <p class="subtitle">Before we begin, what's your name?</p>
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    class="name-input" 
+                    id="nameInput" 
+                    placeholder="Enter your lovely name..."
+                    maxlength="30"
+                    autocomplete="off"
+                >
+            </div>
+            <button class="btn btn-primary" id="continueBtn" onclick="goToScreen2()">
+                Continue ✨
+            </button>
+            <div class="footer">
+                Made with <span>❤️</span> by Soumyajit — 2026
+            </div>
+        </div>
+
+        <!-- Screen 2: The Question -->
+        <div class="screen" id="screen2">
+            <h1 class="title">Hey <span class="greeting-name" id="greetingName"></span>! 💐</h1>
+            <p class="subtitle">I have something important to ask you...</p>
+            <p class="subtitle" style="font-size: 1.4rem; color: #d63384; font-weight: 600;">
+                Can we meet? 🌷
+            </p>
+            <div class="buttons-container" id="buttonsContainer">
+                <button class="btn btn-yes" id="yesBtn" onclick="sayYes()">
+                    YES! 💖
+                </button>
+                <button class="btn btn-no" id="noBtn">
+                    No 😢
+                </button>
+            </div>
+            <div class="footer">
+                Made with <span>❤️</span> by Soumyajit — 2026
+            </div>
+        </div>
+
+        <!-- Screen 3: Success/Celebration -->
+        <div class="screen" id="screen3">
+            <div class="success-message">
+                <div class="success-icon">🌷💐🌸</div>
+                <h1 class="title">It's a date! 🌷</h1>
+                <p class="subtitle">
+                    Can't wait to see you, <span class="greeting-name" id="greetingName2"></span>! 💕
+                </p>
+                <p class="subtitle" style="font-size: 1rem; margin-top: 20px;">
+                    This is going to be beautiful... 🌺✨
+                </p>
+            </div>
+            <div class="footer">
+                Made with <span>❤️</span> by Soumyajit — 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== FLOATING PETALS ANIMATION =====
+        
+        /**
+         * Creates floating flower petals across the screen
+         */
+        function createFloatingPetals() {
+            const container = document.getElementById('petalsContainer');
+            const petalColors = ['pink', 'peach', 'lavender', 'cream', 'rose'];
+            const numberOfPetals = 25;
+
+            for (let i = 0; i < numberOfPetals; i++) {
+                setTimeout(() => {
+                    createPetal(container, petalColors);
+                }, i * 400);
+            }
+
+            // Continuously create new petals
+            setInterval(() => {
+                createPetal(container, petalColors);
+            }, 2000);
+        }
+
+        /**
+         * Creates a single petal element with random properties
+         */
+        function createPetal(container, colors) {
+            const petal = document.createElement('div');
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            petal.className = `petal ${color}`;
+            petal.style.left = Math.random() * 100 + '%';
+            
+            const scale = 0.5 + Math.random() * 1;
+            petal.style.transform = `scale(${scale})`;
+            
+            const fallDuration = 8 + Math.random() * 10;
+            const swayDuration = 3 + Math.random() * 4;
+            
+            petal.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+            petal.style.animationDelay = `0s, ${Math.random() * 2}s`;
+            
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, fallDuration * 1000);
+        }
+
+        // ===== SCREEN NAVIGATION =====
+        
+        /**
+         * Transitions from Screen 1 to Screen 2
+         */
+        function goToScreen2() {
+            const nameInput = document.getElementById('nameInput');
+            const name = nameInput.value.trim();
+
+            if (name === '') {
+                nameInput.style.borderColor = '#dc3545';
+                nameInput.style.animation = 'shake 0.5s ease';
+                nameInput.placeholder = 'Please enter your name! 🌸';
+                
+                setTimeout(() => {
+                    nameInput.style.animation = '';
+                    nameInput.style.borderColor = 'rgba(255, 182, 193, 0.5)';
+                }, 500);
+                return;
+            }
+
+            document.getElementById('greetingName').textContent = name;
+            document.getElementById('greetingName2').textContent = name;
+
+            document.getElementById('screen1').classList.remove('active');
+            document.getElementById('screen2').classList.add('active');
+
+            // Initialize NO button escape behavior after screen transition
+            setTimeout(() => {
+                initNoButtonEscape();
+            }, 100);
+        }
+
+        // ===== NO BUTTON ESCAPE BEHAVIOR =====
+        
+        let noButtonInitialized = false;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        /**
+         * Makes the NO button run away from the cursor across the entire screen
+         */
+        function initNoButtonEscape() {
+            if (noButtonInitialized) return;
+            noButtonInitialized = true;
+
+            const noBtn = document.getElementById('noBtn');
+            const escapeDistance = 150; // Distance at which button starts escaping
+            const buttonSpeed = 0.15; // Speed of escape (0-1)
+
+            // Track mouse position globally
+            document.addEventListener('mousemove', function(e) {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                checkAndEscape();
+            });
+
+            // Track touch position for mobile
+            document.addEventListener('touchmove', function(e) {
+                if (e.touches.length > 0) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                    checkAndEscape();
+                }
+            });
+
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 0) {
+                    mouseX = e.touches[0].clientX;
+                    mouseY = e.touches[0].clientY;
+                    checkAndEscape();
+                }
+            });
+
+            /**
+             * Check distance to button and make it escape if cursor is too close
+             */
+            function checkAndEscape() {
+                // Only run if screen 2 is active
+                if (!document.getElementById('screen2').classList.contains('active')) return;
+
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+
+                // Calculate distance between cursor and button center
+                const deltaX = mouseX - btnCenterX;
+                const deltaY = mouseY - btnCenterY;
+                const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+                // If cursor is close enough, make button escape
+                if (distance < escapeDistance) {
+                    escapeFromCursor(noBtn, deltaX, deltaY, distance);
+                }
+            }
+        }
+
+        /**
+         * Moves the button away from the cursor across the entire screen
+         */
+        function escapeFromCursor(btn, deltaX, deltaY, distance) {
+            // Make button fixed position if not already
+            if (!btn.classList.contains('escaping')) {
+                const rect = btn.getBoundingClientRect();
+                btn.classList.add('escaping');
+                btn.style.left = rect.left + 'px';
+                btn.style.top = rect.top + 'px';
+                document.body.appendChild(btn);
+            }
+
+            // Calculate escape direction (opposite to cursor)
+            const escapeForce = (150 - distance) / 150; // Stronger when closer
+            const escapeDistance = 100 + escapeForce * 150;
+
+            // Normalize the direction vector
+            const normalizedX = deltaX / distance;
+            const normalizedY = deltaY / distance;
+
+            // Calculate new position (move away from cursor)
+            let currentLeft = parseFloat(btn.style.left) || 0;
+            let currentTop = parseFloat(btn.style.top) || 0;
+
+            let newLeft = currentLeft - normalizedX * escapeDistance;
+            let newTop = currentTop - normalizedY * escapeDistance;
+
+            // Get button dimensions
+            const btnWidth = btn.offsetWidth;
+            const btnHeight = btn.offsetHeight;
+
+            // Keep button within screen bounds with padding
+            const padding = 20;
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+
+            // If button would go off screen, bounce to opposite side or random position
+            if (newLeft < padding || newLeft > maxX || newTop < padding || newTop > maxY) {
+                // Find a random position that's far from cursor
+                let attempts = 0;
+                do {
+                    newLeft = padding + Math.random() * (maxX - padding);
+                    newTop = padding + Math.random() * (maxY - padding);
+                    
+                    // Calculate distance from cursor
+                    const distFromCursor = Math.sqrt(
+                        Math.pow(newLeft + btnWidth/2 - mouseX, 2) + 
+                        Math.pow(newTop + btnHeight/2 - mouseY, 2)
+                    );
+                    
+                    attempts++;
+                    // Accept position if it's far enough from cursor or we've tried too many times
+                    if (distFromCursor > 200 || attempts > 10) break;
+                } while (true);
+            }
+
+            // Clamp final position
+            newLeft = Math.max(padding, Math.min(maxX, newLeft));
+            newTop = Math.max(padding, Math.min(maxY, newTop));
+
+            // Apply new position with smooth transition
+            btn.style.left = newLeft + 'px';
+            btn.style.top = newTop + 'px';
+        }
+
+        // ===== SUCCESS/CELEBRATION =====
+        
+        /**
+         * Handles the YES button click - triggers celebration
+         */
+        function sayYes() {
+            const card = document.getElementById('mainCard');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Hide the NO button
+            noBtn.style.display = 'none';
+            
+            // Add glow effect to card
+            card.classList.add('glow');
+
+            // Transition to success screen
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+
+            // Trigger confetti celebration
+            startConfetti();
+        }
+
+        // ===== CONFETTI ANIMATION USING CANVAS =====
+        
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confettiPetals = [];
+        let animationId = null;
+
+        /**
+         * Resizes canvas to match window size
+         */
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        /**
+         * Flower petal class for confetti
+         */
+        class ConfettiPetal {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.size = 10 + Math.random() * 20;
+                this.speedY = 2 + Math.random() * 4;
+                this.speedX = (Math.random() - 0.5) * 3;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 10;
+                this.opacity = 0.8 + Math.random() * 0.2;
+                
+                const colors = [
+                    '#ffb6c1', '#ff69b4', '#ffd700', '#dda0dd', '#ffc0cb',
+                    '#ff1493', '#ffb7c5', '#f0e68c', '#e6e6fa', '#ffdab9'
+                ];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.02) * 0.5;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height - 100) {
+                    this.opacity -= 0.02;
+                }
+
+                if (this.y > canvas.height || this.opacity <= 0) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.globalAlpha = this.opacity;
+
+                // Draw petal shape
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(
+                    this.size / 2, -this.size / 2,
+                    this.size, 0,
+                    0, this.size
+                );
+                ctx.bezierCurveTo(
+                    -this.size, 0,
+                    -this.size / 2, -this.size / 2,
+                    0, 0
+                );
+                ctx.fillStyle = this.color;
+                ctx.fill();
+
+                // Add subtle gradient
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                gradient.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+                gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                ctx.restore();
+            }
+        }
+
+        /**
+         * Starts the confetti celebration animation
+         */
+        function startConfetti() {
+            resizeCanvas();
+
+            const numberOfPetals = 150;
+            confettiPetals = [];
+
+            for (let i = 0; i < numberOfPetals; i++) {
+                const petal = new ConfettiPetal();
+                petal.y = Math.random() * canvas.height;
+                confettiPetals.push(petal);
+            }
+
+            animateConfetti();
+
+            setTimeout(() => {
+                cancelAnimationFrame(animationId);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }, 8000);
+        }
+
+        /**
+         * Animation loop for confetti
+         */
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiPetals.forEach(petal => {
+                petal.update();
+                petal.draw();
+            });
+
+            animationId = requestAnimationFrame(animateConfetti);
+        }
+
+        // ===== EVENT LISTENERS & INITIALIZATION =====
+        
+        window.addEventListener('load', function() {
+            createFloatingPetals();
+            resizeCanvas();
+            
+            setTimeout(() => {
+                document.getElementById('nameInput').focus();
+            }, 500);
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                goToScreen2();
+            }
+        });
+
+        // Prevent clicking on NO button by making it escape on any interaction
+        document.getElementById('noBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            return false;
+        });
+    </script>
+</body>
+</html>
